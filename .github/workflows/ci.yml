@@ -1,0 +1,121 @@
+# Fast pipeline: every push to main and every pull request. Target: < 5 minutes.
+# Gates: ruff (format + lint), mypy --strict, tests (no network, no real model),
+# coverage >= fail_under in pyproject.toml. The real-model suite is in slow-tests.yml.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUTF8: "1"
+  FORCE_COLOR: "1"
+  UV_SYSTEM_PYTHON: "1"     # uv installs into the setup-python interpreter
+  HF_HUB_OFFLINE: "1"       # fast tests must never download models
+  TRANSFORMERS_OFFLINE: "1"
+
+jobs:
+  lint:
+    name: Lint & type check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Cache uv downloads
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-py3.11-${{ hashFiles('requirements*.txt', 'pyproject.toml') }}
+          restore-keys: uv-${{ runner.os }}-py3.11-
+
+      - name: Install (CPU-only torch)
+        run: |
+          python -m pip install --quiet uv
+          python -m tools.dev install
+
+      - name: Ruff format
+        run: ruff format --check --diff .
+
+      - name: Ruff lint
+        run: ruff check --output-format=github .
+
+      - name: Mypy (strict)
+        run: mypy
+
+  test:
+    name: Tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11"]   # 3.10: minimum supported; 3.11: the Docker image
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Cache uv downloads
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-py${{ matrix.python }}-${{ hashFiles('requirements*.txt', 'pyproject.toml') }}
+          restore-keys: uv-${{ runner.os }}-py${{ matrix.python }}-
+
+      - name: Install (CPU-only torch)
+        run: |
+          python -m pip install --quiet uv
+          python -m tools.dev install
+
+      # Unit + integration tests (fakes for the embedder and the LLM; no external
+      # services). Fails on any test failure or if coverage < fail_under.
+      - name: Tests + coverage gate
+        run: python -m tools.dev test
+
+      - name: Test summary
+        if: ${{ !cancelled() }}
+        run: |
+          python -m tools.ci_summary \
+            --title "Tests - Python ${{ matrix.python }}" \
+            --junit reports/junit.xml --coverage reports/coverage.xml \
+            --output reports/summary.md
+          cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload reports (junit.xml, coverage.xml, summary.md)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports-py${{ matrix.python }}
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 14
+
+  # Single required status check for branch protection.
+  ci-ok:
+    name: CI passed
+    if: always()
+    needs: [lint, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: All jobs succeeded
+        run: |
+          echo "lint: ${{ needs.lint.result }}  test: ${{ needs.test.result }}"
+          test "${{ needs.lint.result }}" = "success"
+          test "${{ needs.test.result }}" = "success"

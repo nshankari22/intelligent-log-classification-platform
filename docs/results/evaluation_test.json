@@ -1,0 +1,877 @@
+{
+  "split": "test",
+  "samples": 1620,
+  "model": {
+    "version": "v1",
+    "classifier": "logistic_regression",
+    "labels": 11,
+    "created_at": "2026-12-14T10:49:20+00:00",
+    "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_dimension": 384,
+    "metrics": {
+      "accuracy": 0.6086,
+      "macro_precision": 0.6376,
+      "macro_recall": 0.6033,
+      "macro_f1": 0.6057,
+      "weighted_f1": 0.6084
+    }
+  },
+  "threshold": {
+    "value": 0.7,
+    "source": "model",
+    "configured": "auto",
+    "recommendation": {
+      "recommended_threshold": 0.7,
+      "method": "oof_group_kfold",
+      "objective": "lowest threshold whose ML-route accuracy >= target_ml_accuracy",
+      "target_ml_accuracy": 0.9,
+      "target_met": true,
+      "folds": 5,
+      "oof_samples": 4683,
+      "oof_ml_accuracy": 0.9065,
+      "oof_ml_route_share": 0.089,
+      "oof_llm_call_rate": 0.911,
+      "test_ml_accuracy": 0.959,
+      "test_llm_call_rate": 0.873,
+      "computed_at": "2026-12-14T14:05:03Z"
+    }
+  },
+  "ml_stage": {
+    "samples": 1535,
+    "accuracy": 0.6091,
+    "macro_precision": 0.6358,
+    "macro_recall": 0.6003,
+    "macro_f1": 0.6015,
+    "weighted_f1": 0.6096,
+    "per_label": {
+      "Authentication Event": {
+        "precision": 0.9586,
+        "recall": 0.9267,
+        "f1": 0.9424,
+        "support": 150
+      },
+      "Security Incident": {
+        "precision": 0.7208,
+        "recall": 0.74,
+        "f1": 0.7303,
+        "support": 150
+      },
+      "System Notification": {
+        "precision": 0.35,
+        "recall": 0.42,
+        "f1": 0.3818,
+        "support": 150
+      },
+      "Critical Error": {
+        "precision": 0.7097,
+        "recall": 0.4962,
+        "f1": 0.5841,
+        "support": 133
+      },
+      "Warning": {
+        "precision": 0.5,
+        "recall": 0.38,
+        "f1": 0.4318,
+        "support": 150
+      },
+      "Resource Usage": {
+        "precision": 0.6089,
+        "recall": 0.8195,
+        "f1": 0.6987,
+        "support": 133
+      },
+      "API Activity": {
+        "precision": 0.7391,
+        "recall": 0.7933,
+        "f1": 0.7653,
+        "support": 150
+      },
+      "Database Event": {
+        "precision": 0.6457,
+        "recall": 0.6165,
+        "f1": 0.6308,
+        "support": 133
+      },
+      "Deployment Event": {
+        "precision": 0.6625,
+        "recall": 0.7067,
+        "f1": 0.6839,
+        "support": 150
+      },
+      "Configuration Change": {
+        "precision": 0.2542,
+        "recall": 0.3879,
+        "f1": 0.3072,
+        "support": 116
+      },
+      "Other": {
+        "precision": 0.8444,
+        "recall": 0.3167,
+        "f1": 0.4606,
+        "support": 120
+      }
+    },
+    "confusion_matrix": [
+      [
+        139,
+        5,
+        0,
+        0,
+        1,
+        3,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        111,
+        19,
+        0,
+        0,
+        0,
+        8,
+        0,
+        1,
+        8,
+        3
+      ],
+      [
+        0,
+        0,
+        63,
+        0,
+        12,
+        34,
+        4,
+        9,
+        10,
+        18,
+        0
+      ],
+      [
+        0,
+        26,
+        8,
+        66,
+        9,
+        0,
+        5,
+        0,
+        16,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        26,
+        14,
+        57,
+        4,
+        4,
+        3,
+        0,
+        42,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        109,
+        16,
+        0,
+        3,
+        5,
+        0
+      ],
+      [
+        4,
+        3,
+        7,
+        4,
+        4,
+        0,
+        119,
+        0,
+        3,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        7,
+        0,
+        1,
+        13,
+        2,
+        82,
+        5,
+        23,
+        0
+      ],
+      [
+        0,
+        3,
+        4,
+        8,
+        6,
+        0,
+        2,
+        0,
+        106,
+        17,
+        4
+      ],
+      [
+        2,
+        6,
+        25,
+        1,
+        24,
+        0,
+        0,
+        0,
+        13,
+        45,
+        0
+      ],
+      [
+        0,
+        0,
+        21,
+        0,
+        0,
+        16,
+        1,
+        31,
+        3,
+        10,
+        38
+      ]
+    ],
+    "top_confusions": [
+      {
+        "true": "Warning",
+        "predicted": "Configuration Change",
+        "count": 42,
+        "share_of_true": 0.28
+      },
+      {
+        "true": "System Notification",
+        "predicted": "Resource Usage",
+        "count": 34,
+        "share_of_true": 0.2267
+      },
+      {
+        "true": "Other",
+        "predicted": "Database Event",
+        "count": 31,
+        "share_of_true": 0.2583
+      },
+      {
+        "true": "Critical Error",
+        "predicted": "Security Incident",
+        "count": 26,
+        "share_of_true": 0.1955
+      },
+      {
+        "true": "Warning",
+        "predicted": "System Notification",
+        "count": 26,
+        "share_of_true": 0.1733
+      },
+      {
+        "true": "Configuration Change",
+        "predicted": "System Notification",
+        "count": 25,
+        "share_of_true": 0.2155
+      },
+      {
+        "true": "Configuration Change",
+        "predicted": "Warning",
+        "count": 24,
+        "share_of_true": 0.2069
+      },
+      {
+        "true": "Database Event",
+        "predicted": "Configuration Change",
+        "count": 23,
+        "share_of_true": 0.1729
+      },
+      {
+        "true": "Other",
+        "predicted": "System Notification",
+        "count": 21,
+        "share_of_true": 0.175
+      },
+      {
+        "true": "Security Incident",
+        "predicted": "System Notification",
+        "count": 19,
+        "share_of_true": 0.1267
+      }
+    ],
+    "weak_labels": [
+      {
+        "label": "Configuration Change",
+        "f1": 0.3072
+      },
+      {
+        "label": "System Notification",
+        "f1": 0.3818
+      },
+      {
+        "label": "Warning",
+        "f1": 0.4318
+      },
+      {
+        "label": "Other",
+        "f1": 0.4606
+      },
+      {
+        "label": "Critical Error",
+        "f1": 0.5841
+      },
+      {
+        "label": "Database Event",
+        "f1": 0.6308
+      },
+      {
+        "label": "Deployment Event",
+        "f1": 0.6839
+      },
+      {
+        "label": "Resource Usage",
+        "f1": 0.6987
+      },
+      {
+        "label": "Security Incident",
+        "f1": 0.7303
+      },
+      {
+        "label": "API Activity",
+        "f1": 0.7653
+      }
+    ],
+    "weak_label_f1_threshold": 0.85,
+    "confidence": {
+      "mean_confidence_correct": 0.5227,
+      "mean_confidence_wrong": 0.3949,
+      "threshold": 0.7,
+      "coverage": 0.1407,
+      "escalation_rate": 0.8593,
+      "accuracy_above_threshold": 0.963,
+      "accuracy_below_threshold": 0.5512,
+      "errors_caught_by_threshold": 0.9867
+    }
+  },
+  "routing": {
+    "samples": 1620,
+    "model_version": "v1",
+    "threshold": 0.7,
+    "threshold_source": "model",
+    "routes": {
+      "regex": 85,
+      "ml": 195,
+      "llm": 0,
+      "fallback": 1340,
+      "skipped": 0
+    },
+    "route_share": {
+      "regex": 0.0525,
+      "ml": 0.1204,
+      "llm": 0.0,
+      "fallback": 0.8272,
+      "skipped": 0.0
+    },
+    "escalation": {
+      "escalated": 1340,
+      "llm_call_rate": 0.8272,
+      "unique_llm_calls": 1301,
+      "unique_llm_call_rate": 0.8031,
+      "reasons_any": {
+        "low_confidence": 1319,
+        "other_label": 45,
+        "unknown_source": 148
+      },
+      "reason_combinations": {
+        "low_confidence": 1153,
+        "low_confidence+unknown_source": 121,
+        "other_label+low_confidence": 39,
+        "unknown_source": 21,
+        "other_label+low_confidence+unknown_source": 6
+      }
+    },
+    "accuracy_by_route": {
+      "regex": {
+        "count": 85,
+        "share": 0.0525,
+        "accuracy": 1.0
+      },
+      "ml": {
+        "count": 195,
+        "share": 0.1204,
+        "accuracy": 0.959
+      },
+      "llm": {
+        "count": 0,
+        "share": 0.0,
+        "accuracy": null
+      },
+      "fallback": {
+        "count": 1340,
+        "share": 0.8272,
+        "accuracy": 0.3201
+      },
+      "skipped": {
+        "count": 0,
+        "share": 0.0,
+        "accuracy": null
+      }
+    },
+    "without_llm": {
+      "end_to_end_accuracy": 0.4327,
+      "target_label_accuracy": 0.4673,
+      "unclassified_rate": 0.4074
+    },
+    "threshold_sensitivity": [
+      {
+        "threshold": 0.3,
+        "llm_call_rate": 0.2593,
+        "ml_route_share": 0.6883,
+        "ml_route_accuracy": 0.6422
+      },
+      {
+        "threshold": 0.4,
+        "llm_call_rate": 0.463,
+        "ml_route_share": 0.4846,
+        "ml_route_accuracy": 0.7057
+      },
+      {
+        "threshold": 0.5,
+        "llm_call_rate": 0.6179,
+        "ml_route_share": 0.3296,
+        "ml_route_accuracy": 0.7753
+      },
+      {
+        "threshold": 0.55,
+        "llm_call_rate": 0.6895,
+        "ml_route_share": 0.258,
+        "ml_route_accuracy": 0.823
+      },
+      {
+        "threshold": 0.6,
+        "llm_call_rate": 0.7525,
+        "ml_route_share": 0.1951,
+        "ml_route_accuracy": 0.9051
+      },
+      {
+        "threshold": 0.65,
+        "llm_call_rate": 0.7957,
+        "ml_route_share": 0.1519,
+        "ml_route_accuracy": 0.935
+      },
+      {
+        "threshold": 0.7,
+        "llm_call_rate": 0.8272,
+        "ml_route_share": 0.1204,
+        "ml_route_accuracy": 0.959
+      },
+      {
+        "threshold": 0.8,
+        "llm_call_rate": 0.884,
+        "ml_route_share": 0.0636,
+        "ml_route_accuracy": 0.9903
+      }
+    ]
+  },
+  "end_to_end": {
+    "samples": 1620,
+    "accuracy": 0.4327,
+    "macro_precision": 0.6144,
+    "macro_recall": 0.3894,
+    "macro_f1": 0.4627,
+    "weighted_f1": 0.5141,
+    "per_label": {
+      "Authentication Event": {
+        "precision": 0.9832,
+        "recall": 0.78,
+        "f1": 0.8699,
+        "support": 150
+      },
+      "Security Incident": {
+        "precision": 0.8108,
+        "recall": 0.6,
+        "f1": 0.6897,
+        "support": 150
+      },
+      "System Notification": {
+        "precision": 0.4314,
+        "recall": 0.2933,
+        "f1": 0.3492,
+        "support": 150
+      },
+      "Critical Error": {
+        "precision": 0.8154,
+        "recall": 0.3533,
+        "f1": 0.493,
+        "support": 150
+      },
+      "Warning": {
+        "precision": 0.6552,
+        "recall": 0.1267,
+        "f1": 0.2123,
+        "support": 150
+      },
+      "Resource Usage": {
+        "precision": 0.7714,
+        "recall": 0.72,
+        "f1": 0.7448,
+        "support": 150
+      },
+      "API Activity": {
+        "precision": 0.7288,
+        "recall": 0.5733,
+        "f1": 0.6418,
+        "support": 150
+      },
+      "Database Event": {
+        "precision": 0.9565,
+        "recall": 0.44,
+        "f1": 0.6027,
+        "support": 150
+      },
+      "Deployment Event": {
+        "precision": 0.8214,
+        "recall": 0.46,
+        "f1": 0.5897,
+        "support": 150
+      },
+      "Configuration Change": {
+        "precision": 0.3984,
+        "recall": 0.3267,
+        "f1": 0.359,
+        "support": 150
+      },
+      "Other": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 120
+      },
+      "Unclassified": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        117,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        28
+      ],
+      [
+        0,
+        90,
+        16,
+        0,
+        0,
+        0,
+        8,
+        0,
+        0,
+        4,
+        0,
+        32
+      ],
+      [
+        0,
+        0,
+        44,
+        0,
+        4,
+        21,
+        2,
+        0,
+        0,
+        7,
+        0,
+        72
+      ],
+      [
+        0,
+        11,
+        0,
+        53,
+        4,
+        0,
+        1,
+        0,
+        11,
+        0,
+        0,
+        70
+      ],
+      [
+        0,
+        0,
+        18,
+        8,
+        19,
+        0,
+        2,
+        1,
+        0,
+        33,
+        0,
+        69
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        108,
+        16,
+        0,
+        1,
+        0,
+        0,
+        25
+      ],
+      [
+        2,
+        0,
+        1,
+        0,
+        1,
+        0,
+        86,
+        0,
+        1,
+        2,
+        0,
+        57
+      ],
+      [
+        0,
+        0,
+        4,
+        0,
+        0,
+        10,
+        1,
+        66,
+        0,
+        16,
+        0,
+        53
+      ],
+      [
+        0,
+        3,
+        4,
+        4,
+        0,
+        0,
+        2,
+        0,
+        69,
+        12,
+        0,
+        56
+      ],
+      [
+        0,
+        2,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        49,
+        0,
+        86
+      ],
+      [
+        0,
+        0,
+        5,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        112
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "top_confusions": [
+      {
+        "true": "Other",
+        "predicted": "Unclassified",
+        "count": 112,
+        "share_of_true": 0.9333
+      },
+      {
+        "true": "Configuration Change",
+        "predicted": "Unclassified",
+        "count": 86,
+        "share_of_true": 0.5733
+      },
+      {
+        "true": "System Notification",
+        "predicted": "Unclassified",
+        "count": 72,
+        "share_of_true": 0.48
+      },
+      {
+        "true": "Critical Error",
+        "predicted": "Unclassified",
+        "count": 70,
+        "share_of_true": 0.4667
+      },
+      {
+        "true": "Warning",
+        "predicted": "Unclassified",
+        "count": 69,
+        "share_of_true": 0.46
+      },
+      {
+        "true": "API Activity",
+        "predicted": "Unclassified",
+        "count": 57,
+        "share_of_true": 0.38
+      },
+      {
+        "true": "Deployment Event",
+        "predicted": "Unclassified",
+        "count": 56,
+        "share_of_true": 0.3733
+      },
+      {
+        "true": "Database Event",
+        "predicted": "Unclassified",
+        "count": 53,
+        "share_of_true": 0.3533
+      },
+      {
+        "true": "Warning",
+        "predicted": "Configuration Change",
+        "count": 33,
+        "share_of_true": 0.22
+      },
+      {
+        "true": "Security Incident",
+        "predicted": "Unclassified",
+        "count": 32,
+        "share_of_true": 0.2133
+      }
+    ],
+    "weak_labels": [
+      {
+        "label": "Other",
+        "f1": 0.0
+      },
+      {
+        "label": "Warning",
+        "f1": 0.2123
+      },
+      {
+        "label": "System Notification",
+        "f1": 0.3492
+      },
+      {
+        "label": "Configuration Change",
+        "f1": 0.359
+      },
+      {
+        "label": "Critical Error",
+        "f1": 0.493
+      },
+      {
+        "label": "Deployment Event",
+        "f1": 0.5897
+      },
+      {
+        "label": "Database Event",
+        "f1": 0.6027
+      },
+      {
+        "label": "API Activity",
+        "f1": 0.6418
+      },
+      {
+        "label": "Security Incident",
+        "f1": 0.6897
+      },
+      {
+        "label": "Resource Usage",
+        "f1": 0.7448
+      }
+    ],
+    "weak_label_f1_threshold": 0.85
+  },
+  "llm": {
+    "enabled": false,
+    "status": {
+      "enabled": false,
+      "provider": "disabled",
+      "model": null,
+      "endpoint": null,
+      "prompt_version": null,
+      "reason": "evaluation",
+      "circuit": null,
+      "cache": null
+    },
+    "usage": {
+      "calls": 0,
+      "cache_hits": 0,
+      "budget_skipped": 0,
+      "deadline_skipped": 0,
+      "circuit_rejected": 0
+    },
+    "route_accuracy": null
+  },
+  "timing": {
+    "seconds": 8.42,
+    "logs_per_second": 192.4
+  }
+}

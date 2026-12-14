@@ -1,0 +1,121 @@
+{
+  "split": "test",
+  "samples": 1620,
+  "model_version": "v1",
+  "threshold": 0.7,
+  "threshold_source": "model",
+  "routes": {
+    "regex": 85,
+    "ml": 195,
+    "llm": 0,
+    "fallback": 1340,
+    "skipped": 0
+  },
+  "route_share": {
+    "regex": 0.0525,
+    "ml": 0.1204,
+    "llm": 0.0,
+    "fallback": 0.8272,
+    "skipped": 0.0
+  },
+  "escalation": {
+    "escalated": 1340,
+    "llm_call_rate": 0.8272,
+    "unique_llm_calls": 1301,
+    "unique_llm_call_rate": 0.8031,
+    "reasons_any": {
+      "low_confidence": 1319,
+      "other_label": 45,
+      "unknown_source": 148
+    },
+    "reason_combinations": {
+      "low_confidence": 1153,
+      "low_confidence+unknown_source": 121,
+      "other_label+low_confidence": 39,
+      "unknown_source": 21,
+      "other_label+low_confidence+unknown_source": 6
+    }
+  },
+  "accuracy_by_route": {
+    "regex": {
+      "count": 85,
+      "share": 0.0525,
+      "accuracy": 1.0
+    },
+    "ml": {
+      "count": 195,
+      "share": 0.1204,
+      "accuracy": 0.959
+    },
+    "llm": {
+      "count": 0,
+      "share": 0.0,
+      "accuracy": null
+    },
+    "fallback": {
+      "count": 1340,
+      "share": 0.8272,
+      "accuracy": 0.3201
+    },
+    "skipped": {
+      "count": 0,
+      "share": 0.0,
+      "accuracy": null
+    }
+  },
+  "without_llm": {
+    "end_to_end_accuracy": 0.4327,
+    "target_label_accuracy": 0.4673,
+    "unclassified_rate": 0.4074
+  },
+  "threshold_sensitivity": [
+    {
+      "threshold": 0.3,
+      "llm_call_rate": 0.2593,
+      "ml_route_share": 0.6883,
+      "ml_route_accuracy": 0.6422
+    },
+    {
+      "threshold": 0.4,
+      "llm_call_rate": 0.463,
+      "ml_route_share": 0.4846,
+      "ml_route_accuracy": 0.7057
+    },
+    {
+      "threshold": 0.5,
+      "llm_call_rate": 0.6179,
+      "ml_route_share": 0.3296,
+      "ml_route_accuracy": 0.7753
+    },
+    {
+      "threshold": 0.55,
+      "llm_call_rate": 0.6895,
+      "ml_route_share": 0.258,
+      "ml_route_accuracy": 0.823
+    },
+    {
+      "threshold": 0.6,
+      "llm_call_rate": 0.7525,
+      "ml_route_share": 0.1951,
+      "ml_route_accuracy": 0.9051
+    },
+    {
+      "threshold": 0.65,
+      "llm_call_rate": 0.7957,
+      "ml_route_share": 0.1519,
+      "ml_route_accuracy": 0.935
+    },
+    {
+      "threshold": 0.7,
+      "llm_call_rate": 0.8272,
+      "ml_route_share": 0.1204,
+      "ml_route_accuracy": 0.959
+    },
+    {
+      "threshold": 0.8,
+      "llm_call_rate": 0.884,
+      "ml_route_share": 0.0636,
+      "ml_route_accuracy": 0.9903
+    }
+  ]
+}

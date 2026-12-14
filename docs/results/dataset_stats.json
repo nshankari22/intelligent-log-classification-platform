@@ -1,0 +1,176 @@
+{
+  "generator_version": 1,
+  "seed": 42,
+  "split_strategy": "template_family",
+  "test_family_fraction": 0.25,
+  "total_samples": 6600,
+  "splits": {
+    "train": 4980,
+    "test": 1620
+  },
+  "unique_messages": 6003,
+  "duplicate_messages_within_label": 597,
+  "cross_split_message_overlap": 0,
+  "template_counts": {
+    "families": 130,
+    "templates": 390,
+    "train_families": 98,
+    "test_families": 32
+  },
+  "balance": {
+    "min_label_count": 600,
+    "max_label_count": 600,
+    "imbalance_ratio": 1.0
+  },
+  "labels": {
+    "Authentication Event": {
+      "total": 600,
+      "train": 450,
+      "test": 150,
+      "families_train": 9,
+      "families_test": 3,
+      "templates": 36
+    },
+    "Security Incident": {
+      "total": 600,
+      "train": 450,
+      "test": 150,
+      "families_train": 9,
+      "families_test": 3,
+      "templates": 36
+    },
+    "System Notification": {
+      "total": 600,
+      "train": 450,
+      "test": 150,
+      "families_train": 9,
+      "families_test": 3,
+      "templates": 36
+    },
+    "Critical Error": {
+      "total": 600,
+      "train": 450,
+      "test": 150,
+      "families_train": 9,
+      "families_test": 3,
+      "templates": 36
+    },
+    "Warning": {
+      "total": 600,
+      "train": 450,
+      "test": 150,
+      "families_train": 9,
+      "families_test": 3,
+      "templates": 36
+    },
+    "Resource Usage": {
+      "total": 600,
+      "train": 450,
+      "test": 150,
+      "families_train": 9,
+      "families_test": 3,
+      "templates": 36
+    },
+    "API Activity": {
+      "total": 600,
+      "train": 450,
+      "test": 150,
+      "families_train": 9,
+      "families_test": 3,
+      "templates": 36
+    },
+    "Database Event": {
+      "total": 600,
+      "train": 450,
+      "test": 150,
+      "families_train": 9,
+      "families_test": 3,
+      "templates": 36
+    },
+    "Deployment Event": {
+      "total": 600,
+      "train": 450,
+      "test": 150,
+      "families_train": 9,
+      "families_test": 3,
+      "templates": 36
+    },
+    "Configuration Change": {
+      "total": 600,
+      "train": 450,
+      "test": 150,
+      "families_train": 9,
+      "families_test": 3,
+      "templates": 36
+    },
+    "Other": {
+      "total": 600,
+      "train": 480,
+      "test": 120,
+      "families_train": 8,
+      "families_test": 2,
+      "templates": 30
+    }
+  },
+  "sources": {
+    "api-gateway": 847,
+    "auth-service": 362,
+    "ci-runner": 270,
+    "config-service": 173,
+    "edge-firewall": 348,
+    "inventory-db": 296,
+    "k8s-controller": 1062,
+    "legacy-batch-07": 104,
+    "mainframe-gateway": 116,
+    "monitoring-agent": 682,
+    "notification-worker": 275,
+    "ops-laptop-12": 105,
+    "order-service": 736,
+    "partner-edi-bridge": 115,
+    "payment-service": 522,
+    "unregistered-host": 96,
+    "user-db": 365,
+    "vendor-sync": 126
+  },
+  "unknown_source_share": 0.1003,
+  "known_sources_unused": [],
+  "regex": {
+    "match_rate": 0.0579,
+    "precision": 1.0,
+    "matches": 382,
+    "matches_by_rule": {
+      "api-access-line": 17,
+      "auth-login-success": 17,
+      "auth-logout": 17,
+      "auth-token-issued": 17,
+      "cfg-feature-flag": 34,
+      "cfg-key-changed": 17,
+      "crit-kernel-panic": 17,
+      "db-migration-applied": 17,
+      "db-pool-change": 17,
+      "deploy-release": 17,
+      "deploy-rollout": 8,
+      "res-usage-metric": 85,
+      "sec-brute-force": 17,
+      "sec-ip-blocked": 17,
+      "sys-backup-completed": 17,
+      "sys-cron-finished": 17,
+      "sys-service-started": 17,
+      "warn-deprecated-removal": 17
+    },
+    "matches_by_label": {
+      "API Activity": 17,
+      "Authentication Event": 51,
+      "Configuration Change": 51,
+      "Critical Error": 17,
+      "Database Event": 34,
+      "Deployment Event": 25,
+      "Resource Usage": 85,
+      "Security Incident": 34,
+      "System Notification": 51,
+      "Warning": 17
+    },
+    "rules_never_matched": [],
+    "mismatches": []
+  }
+}

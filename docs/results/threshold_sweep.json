@@ -1,0 +1,1237 @@
+{
+  "recommendation": {
+    "recommended_threshold": 0.7,
+    "method": "oof_group_kfold",
+    "objective": "lowest threshold whose ML-route accuracy >= target_ml_accuracy",
+    "target_ml_accuracy": 0.9,
+    "target_met": true,
+    "folds": 5,
+    "oof_samples": 4683,
+    "oof_ml_accuracy": 0.9065,
+    "oof_ml_route_share": 0.089,
+    "oof_llm_call_rate": 0.911,
+    "test_ml_accuracy": 0.959,
+    "test_llm_call_rate": 0.873,
+    "computed_at": "2026-12-14T14:05:03Z"
+  },
+  "oof_sweep": [
+    {
+      "threshold": 0.2,
+      "samples": 4683,
+      "ml_samples": 3716,
+      "ml_route_share": 0.7935,
+      "ml_accuracy": 0.563,
+      "llm_call_rate": 0.2065
+    },
+    {
+      "threshold": 0.21,
+      "samples": 4683,
+      "ml_samples": 3674,
+      "ml_route_share": 0.7845,
+      "ml_accuracy": 0.5659,
+      "llm_call_rate": 0.2155
+    },
+    {
+      "threshold": 0.22,
+      "samples": 4683,
+      "ml_samples": 3617,
+      "ml_route_share": 0.7724,
+      "ml_accuracy": 0.5709,
+      "llm_call_rate": 0.2276
+    },
+    {
+      "threshold": 0.23,
+      "samples": 4683,
+      "ml_samples": 3573,
+      "ml_route_share": 0.763,
+      "ml_accuracy": 0.5737,
+      "llm_call_rate": 0.237
+    },
+    {
+      "threshold": 0.24,
+      "samples": 4683,
+      "ml_samples": 3509,
+      "ml_route_share": 0.7493,
+      "ml_accuracy": 0.5788,
+      "llm_call_rate": 0.2507
+    },
+    {
+      "threshold": 0.25,
+      "samples": 4683,
+      "ml_samples": 3434,
+      "ml_route_share": 0.7333,
+      "ml_accuracy": 0.5874,
+      "llm_call_rate": 0.2667
+    },
+    {
+      "threshold": 0.26,
+      "samples": 4683,
+      "ml_samples": 3344,
+      "ml_route_share": 0.7141,
+      "ml_accuracy": 0.5963,
+      "llm_call_rate": 0.2859
+    },
+    {
+      "threshold": 0.27,
+      "samples": 4683,
+      "ml_samples": 3253,
+      "ml_route_share": 0.6946,
+      "ml_accuracy": 0.6031,
+      "llm_call_rate": 0.3054
+    },
+    {
+      "threshold": 0.28,
+      "samples": 4683,
+      "ml_samples": 3156,
+      "ml_route_share": 0.6739,
+      "ml_accuracy": 0.6115,
+      "llm_call_rate": 0.3261
+    },
+    {
+      "threshold": 0.29,
+      "samples": 4683,
+      "ml_samples": 3054,
+      "ml_route_share": 0.6521,
+      "ml_accuracy": 0.6231,
+      "llm_call_rate": 0.3479
+    },
+    {
+      "threshold": 0.3,
+      "samples": 4683,
+      "ml_samples": 2952,
+      "ml_route_share": 0.6304,
+      "ml_accuracy": 0.6318,
+      "llm_call_rate": 0.3696
+    },
+    {
+      "threshold": 0.31,
+      "samples": 4683,
+      "ml_samples": 2838,
+      "ml_route_share": 0.606,
+      "ml_accuracy": 0.6385,
+      "llm_call_rate": 0.394
+    },
+    {
+      "threshold": 0.32,
+      "samples": 4683,
+      "ml_samples": 2717,
+      "ml_route_share": 0.5802,
+      "ml_accuracy": 0.6463,
+      "llm_call_rate": 0.4198
+    },
+    {
+      "threshold": 0.33,
+      "samples": 4683,
+      "ml_samples": 2611,
+      "ml_route_share": 0.5575,
+      "ml_accuracy": 0.6534,
+      "llm_call_rate": 0.4425
+    },
+    {
+      "threshold": 0.34,
+      "samples": 4683,
+      "ml_samples": 2503,
+      "ml_route_share": 0.5345,
+      "ml_accuracy": 0.6616,
+      "llm_call_rate": 0.4655
+    },
+    {
+      "threshold": 0.35,
+      "samples": 4683,
+      "ml_samples": 2425,
+      "ml_route_share": 0.5178,
+      "ml_accuracy": 0.6693,
+      "llm_call_rate": 0.4822
+    },
+    {
+      "threshold": 0.36,
+      "samples": 4683,
+      "ml_samples": 2327,
+      "ml_route_share": 0.4969,
+      "ml_accuracy": 0.6781,
+      "llm_call_rate": 0.5031
+    },
+    {
+      "threshold": 0.37,
+      "samples": 4683,
+      "ml_samples": 2243,
+      "ml_route_share": 0.479,
+      "ml_accuracy": 0.6897,
+      "llm_call_rate": 0.521
+    },
+    {
+      "threshold": 0.38,
+      "samples": 4683,
+      "ml_samples": 2160,
+      "ml_route_share": 0.4612,
+      "ml_accuracy": 0.6995,
+      "llm_call_rate": 0.5388
+    },
+    {
+      "threshold": 0.39,
+      "samples": 4683,
+      "ml_samples": 2062,
+      "ml_route_share": 0.4403,
+      "ml_accuracy": 0.7017,
+      "llm_call_rate": 0.5597
+    },
+    {
+      "threshold": 0.4,
+      "samples": 4683,
+      "ml_samples": 1968,
+      "ml_route_share": 0.4202,
+      "ml_accuracy": 0.7048,
+      "llm_call_rate": 0.5798
+    },
+    {
+      "threshold": 0.41,
+      "samples": 4683,
+      "ml_samples": 1889,
+      "ml_route_share": 0.4034,
+      "ml_accuracy": 0.7104,
+      "llm_call_rate": 0.5966
+    },
+    {
+      "threshold": 0.42,
+      "samples": 4683,
+      "ml_samples": 1818,
+      "ml_route_share": 0.3882,
+      "ml_accuracy": 0.7167,
+      "llm_call_rate": 0.6118
+    },
+    {
+      "threshold": 0.43,
+      "samples": 4683,
+      "ml_samples": 1751,
+      "ml_route_share": 0.3739,
+      "ml_accuracy": 0.7196,
+      "llm_call_rate": 0.6261
+    },
+    {
+      "threshold": 0.44,
+      "samples": 4683,
+      "ml_samples": 1671,
+      "ml_route_share": 0.3568,
+      "ml_accuracy": 0.7271,
+      "llm_call_rate": 0.6432
+    },
+    {
+      "threshold": 0.45,
+      "samples": 4683,
+      "ml_samples": 1586,
+      "ml_route_share": 0.3387,
+      "ml_accuracy": 0.7371,
+      "llm_call_rate": 0.6613
+    },
+    {
+      "threshold": 0.46,
+      "samples": 4683,
+      "ml_samples": 1516,
+      "ml_route_share": 0.3237,
+      "ml_accuracy": 0.7447,
+      "llm_call_rate": 0.6763
+    },
+    {
+      "threshold": 0.47,
+      "samples": 4683,
+      "ml_samples": 1443,
+      "ml_route_share": 0.3081,
+      "ml_accuracy": 0.745,
+      "llm_call_rate": 0.6919
+    },
+    {
+      "threshold": 0.48,
+      "samples": 4683,
+      "ml_samples": 1387,
+      "ml_route_share": 0.2962,
+      "ml_accuracy": 0.7484,
+      "llm_call_rate": 0.7038
+    },
+    {
+      "threshold": 0.49,
+      "samples": 4683,
+      "ml_samples": 1315,
+      "ml_route_share": 0.2808,
+      "ml_accuracy": 0.749,
+      "llm_call_rate": 0.7192
+    },
+    {
+      "threshold": 0.5,
+      "samples": 4683,
+      "ml_samples": 1263,
+      "ml_route_share": 0.2697,
+      "ml_accuracy": 0.753,
+      "llm_call_rate": 0.7303
+    },
+    {
+      "threshold": 0.51,
+      "samples": 4683,
+      "ml_samples": 1198,
+      "ml_route_share": 0.2558,
+      "ml_accuracy": 0.7588,
+      "llm_call_rate": 0.7442
+    },
+    {
+      "threshold": 0.52,
+      "samples": 4683,
+      "ml_samples": 1148,
+      "ml_route_share": 0.2451,
+      "ml_accuracy": 0.7639,
+      "llm_call_rate": 0.7549
+    },
+    {
+      "threshold": 0.53,
+      "samples": 4683,
+      "ml_samples": 1083,
+      "ml_route_share": 0.2313,
+      "ml_accuracy": 0.7655,
+      "llm_call_rate": 0.7687
+    },
+    {
+      "threshold": 0.54,
+      "samples": 4683,
+      "ml_samples": 1030,
+      "ml_route_share": 0.2199,
+      "ml_accuracy": 0.7709,
+      "llm_call_rate": 0.7801
+    },
+    {
+      "threshold": 0.55,
+      "samples": 4683,
+      "ml_samples": 981,
+      "ml_route_share": 0.2095,
+      "ml_accuracy": 0.7808,
+      "llm_call_rate": 0.7905
+    },
+    {
+      "threshold": 0.56,
+      "samples": 4683,
+      "ml_samples": 939,
+      "ml_route_share": 0.2005,
+      "ml_accuracy": 0.7881,
+      "llm_call_rate": 0.7995
+    },
+    {
+      "threshold": 0.57,
+      "samples": 4683,
+      "ml_samples": 873,
+      "ml_route_share": 0.1864,
+      "ml_accuracy": 0.803,
+      "llm_call_rate": 0.8136
+    },
+    {
+      "threshold": 0.58,
+      "samples": 4683,
+      "ml_samples": 832,
+      "ml_route_share": 0.1777,
+      "ml_accuracy": 0.8113,
+      "llm_call_rate": 0.8223
+    },
+    {
+      "threshold": 0.59,
+      "samples": 4683,
+      "ml_samples": 785,
+      "ml_route_share": 0.1676,
+      "ml_accuracy": 0.8102,
+      "llm_call_rate": 0.8324
+    },
+    {
+      "threshold": 0.6,
+      "samples": 4683,
+      "ml_samples": 758,
+      "ml_route_share": 0.1619,
+      "ml_accuracy": 0.8153,
+      "llm_call_rate": 0.8381
+    },
+    {
+      "threshold": 0.61,
+      "samples": 4683,
+      "ml_samples": 715,
+      "ml_route_share": 0.1527,
+      "ml_accuracy": 0.8266,
+      "llm_call_rate": 0.8473
+    },
+    {
+      "threshold": 0.62,
+      "samples": 4683,
+      "ml_samples": 669,
+      "ml_route_share": 0.1429,
+      "ml_accuracy": 0.8296,
+      "llm_call_rate": 0.8571
+    },
+    {
+      "threshold": 0.63,
+      "samples": 4683,
+      "ml_samples": 632,
+      "ml_route_share": 0.135,
+      "ml_accuracy": 0.8386,
+      "llm_call_rate": 0.865
+    },
+    {
+      "threshold": 0.64,
+      "samples": 4683,
+      "ml_samples": 594,
+      "ml_route_share": 0.1268,
+      "ml_accuracy": 0.8401,
+      "llm_call_rate": 0.8732
+    },
+    {
+      "threshold": 0.65,
+      "samples": 4683,
+      "ml_samples": 543,
+      "ml_route_share": 0.116,
+      "ml_accuracy": 0.8729,
+      "llm_call_rate": 0.884
+    },
+    {
+      "threshold": 0.66,
+      "samples": 4683,
+      "ml_samples": 504,
+      "ml_route_share": 0.1076,
+      "ml_accuracy": 0.8869,
+      "llm_call_rate": 0.8924
+    },
+    {
+      "threshold": 0.67,
+      "samples": 4683,
+      "ml_samples": 481,
+      "ml_route_share": 0.1027,
+      "ml_accuracy": 0.8877,
+      "llm_call_rate": 0.8973
+    },
+    {
+      "threshold": 0.68,
+      "samples": 4683,
+      "ml_samples": 456,
+      "ml_route_share": 0.0974,
+      "ml_accuracy": 0.8904,
+      "llm_call_rate": 0.9026
+    },
+    {
+      "threshold": 0.69,
+      "samples": 4683,
+      "ml_samples": 433,
+      "ml_route_share": 0.0925,
+      "ml_accuracy": 0.8961,
+      "llm_call_rate": 0.9075
+    },
+    {
+      "threshold": 0.7,
+      "samples": 4683,
+      "ml_samples": 417,
+      "ml_route_share": 0.089,
+      "ml_accuracy": 0.9065,
+      "llm_call_rate": 0.911
+    },
+    {
+      "threshold": 0.71,
+      "samples": 4683,
+      "ml_samples": 392,
+      "ml_route_share": 0.0837,
+      "ml_accuracy": 0.9107,
+      "llm_call_rate": 0.9163
+    },
+    {
+      "threshold": 0.72,
+      "samples": 4683,
+      "ml_samples": 362,
+      "ml_route_share": 0.0773,
+      "ml_accuracy": 0.9088,
+      "llm_call_rate": 0.9227
+    },
+    {
+      "threshold": 0.73,
+      "samples": 4683,
+      "ml_samples": 340,
+      "ml_route_share": 0.0726,
+      "ml_accuracy": 0.9206,
+      "llm_call_rate": 0.9274
+    },
+    {
+      "threshold": 0.74,
+      "samples": 4683,
+      "ml_samples": 316,
+      "ml_route_share": 0.0675,
+      "ml_accuracy": 0.9335,
+      "llm_call_rate": 0.9325
+    },
+    {
+      "threshold": 0.75,
+      "samples": 4683,
+      "ml_samples": 298,
+      "ml_route_share": 0.0636,
+      "ml_accuracy": 0.9295,
+      "llm_call_rate": 0.9364
+    },
+    {
+      "threshold": 0.76,
+      "samples": 4683,
+      "ml_samples": 273,
+      "ml_route_share": 0.0583,
+      "ml_accuracy": 0.9377,
+      "llm_call_rate": 0.9417
+    },
+    {
+      "threshold": 0.77,
+      "samples": 4683,
+      "ml_samples": 254,
+      "ml_route_share": 0.0542,
+      "ml_accuracy": 0.9567,
+      "llm_call_rate": 0.9458
+    },
+    {
+      "threshold": 0.78,
+      "samples": 4683,
+      "ml_samples": 230,
+      "ml_route_share": 0.0491,
+      "ml_accuracy": 0.9565,
+      "llm_call_rate": 0.9509
+    },
+    {
+      "threshold": 0.79,
+      "samples": 4683,
+      "ml_samples": 215,
+      "ml_route_share": 0.0459,
+      "ml_accuracy": 0.9628,
+      "llm_call_rate": 0.9541
+    },
+    {
+      "threshold": 0.8,
+      "samples": 4683,
+      "ml_samples": 199,
+      "ml_route_share": 0.0425,
+      "ml_accuracy": 0.9648,
+      "llm_call_rate": 0.9575
+    },
+    {
+      "threshold": 0.81,
+      "samples": 4683,
+      "ml_samples": 180,
+      "ml_route_share": 0.0384,
+      "ml_accuracy": 0.9778,
+      "llm_call_rate": 0.9616
+    },
+    {
+      "threshold": 0.82,
+      "samples": 4683,
+      "ml_samples": 156,
+      "ml_route_share": 0.0333,
+      "ml_accuracy": 0.9744,
+      "llm_call_rate": 0.9667
+    },
+    {
+      "threshold": 0.83,
+      "samples": 4683,
+      "ml_samples": 142,
+      "ml_route_share": 0.0303,
+      "ml_accuracy": 0.9789,
+      "llm_call_rate": 0.9697
+    },
+    {
+      "threshold": 0.84,
+      "samples": 4683,
+      "ml_samples": 118,
+      "ml_route_share": 0.0252,
+      "ml_accuracy": 0.9831,
+      "llm_call_rate": 0.9748
+    },
+    {
+      "threshold": 0.85,
+      "samples": 4683,
+      "ml_samples": 86,
+      "ml_route_share": 0.0184,
+      "ml_accuracy": 0.9767,
+      "llm_call_rate": 0.9816
+    },
+    {
+      "threshold": 0.86,
+      "samples": 4683,
+      "ml_samples": 73,
+      "ml_route_share": 0.0156,
+      "ml_accuracy": 0.9863,
+      "llm_call_rate": 0.9844
+    },
+    {
+      "threshold": 0.87,
+      "samples": 4683,
+      "ml_samples": 67,
+      "ml_route_share": 0.0143,
+      "ml_accuracy": 0.9851,
+      "llm_call_rate": 0.9857
+    },
+    {
+      "threshold": 0.88,
+      "samples": 4683,
+      "ml_samples": 60,
+      "ml_route_share": 0.0128,
+      "ml_accuracy": 1.0,
+      "llm_call_rate": 0.9872
+    },
+    {
+      "threshold": 0.89,
+      "samples": 4683,
+      "ml_samples": 52,
+      "ml_route_share": 0.0111,
+      "ml_accuracy": 1.0,
+      "llm_call_rate": 0.9889
+    },
+    {
+      "threshold": 0.9,
+      "samples": 4683,
+      "ml_samples": 36,
+      "ml_route_share": 0.0077,
+      "ml_accuracy": 1.0,
+      "llm_call_rate": 0.9923
+    },
+    {
+      "threshold": 0.91,
+      "samples": 4683,
+      "ml_samples": 29,
+      "ml_route_share": 0.0062,
+      "ml_accuracy": 1.0,
+      "llm_call_rate": 0.9938
+    },
+    {
+      "threshold": 0.92,
+      "samples": 4683,
+      "ml_samples": 19,
+      "ml_route_share": 0.0041,
+      "ml_accuracy": 1.0,
+      "llm_call_rate": 0.9959
+    },
+    {
+      "threshold": 0.93,
+      "samples": 4683,
+      "ml_samples": 10,
+      "ml_route_share": 0.0021,
+      "ml_accuracy": 1.0,
+      "llm_call_rate": 0.9979
+    },
+    {
+      "threshold": 0.94,
+      "samples": 4683,
+      "ml_samples": 6,
+      "ml_route_share": 0.0013,
+      "ml_accuracy": 1.0,
+      "llm_call_rate": 0.9987
+    },
+    {
+      "threshold": 0.95,
+      "samples": 4683,
+      "ml_samples": 2,
+      "ml_route_share": 0.0004,
+      "ml_accuracy": 1.0,
+      "llm_call_rate": 0.9996
+    }
+  ],
+  "test_sweep": [
+    {
+      "threshold": 0.2,
+      "samples": 1535,
+      "ml_samples": 1342,
+      "ml_route_share": 0.8743,
+      "ml_accuracy": 0.6043,
+      "llm_call_rate": 0.1257
+    },
+    {
+      "threshold": 0.21,
+      "samples": 1535,
+      "ml_samples": 1336,
+      "ml_route_share": 0.8704,
+      "ml_accuracy": 0.607,
+      "llm_call_rate": 0.1296
+    },
+    {
+      "threshold": 0.22,
+      "samples": 1535,
+      "ml_samples": 1327,
+      "ml_route_share": 0.8645,
+      "ml_accuracy": 0.6096,
+      "llm_call_rate": 0.1355
+    },
+    {
+      "threshold": 0.23,
+      "samples": 1535,
+      "ml_samples": 1322,
+      "ml_route_share": 0.8612,
+      "ml_accuracy": 0.6104,
+      "llm_call_rate": 0.1388
+    },
+    {
+      "threshold": 0.24,
+      "samples": 1535,
+      "ml_samples": 1298,
+      "ml_route_share": 0.8456,
+      "ml_accuracy": 0.6171,
+      "llm_call_rate": 0.1544
+    },
+    {
+      "threshold": 0.25,
+      "samples": 1535,
+      "ml_samples": 1266,
+      "ml_route_share": 0.8248,
+      "ml_accuracy": 0.6201,
+      "llm_call_rate": 0.1752
+    },
+    {
+      "threshold": 0.26,
+      "samples": 1535,
+      "ml_samples": 1238,
+      "ml_route_share": 0.8065,
+      "ml_accuracy": 0.6276,
+      "llm_call_rate": 0.1935
+    },
+    {
+      "threshold": 0.27,
+      "samples": 1535,
+      "ml_samples": 1206,
+      "ml_route_share": 0.7857,
+      "ml_accuracy": 0.6327,
+      "llm_call_rate": 0.2143
+    },
+    {
+      "threshold": 0.28,
+      "samples": 1535,
+      "ml_samples": 1174,
+      "ml_route_share": 0.7648,
+      "ml_accuracy": 0.6354,
+      "llm_call_rate": 0.2352
+    },
+    {
+      "threshold": 0.29,
+      "samples": 1535,
+      "ml_samples": 1140,
+      "ml_route_share": 0.7427,
+      "ml_accuracy": 0.636,
+      "llm_call_rate": 0.2573
+    },
+    {
+      "threshold": 0.3,
+      "samples": 1535,
+      "ml_samples": 1115,
+      "ml_route_share": 0.7264,
+      "ml_accuracy": 0.6422,
+      "llm_call_rate": 0.2736
+    },
+    {
+      "threshold": 0.31,
+      "samples": 1535,
+      "ml_samples": 1062,
+      "ml_route_share": 0.6919,
+      "ml_accuracy": 0.6422,
+      "llm_call_rate": 0.3081
+    },
+    {
+      "threshold": 0.32,
+      "samples": 1535,
+      "ml_samples": 1032,
+      "ml_route_share": 0.6723,
+      "ml_accuracy": 0.6502,
+      "llm_call_rate": 0.3277
+    },
+    {
+      "threshold": 0.33,
+      "samples": 1535,
+      "ml_samples": 992,
+      "ml_route_share": 0.6463,
+      "ml_accuracy": 0.6583,
+      "llm_call_rate": 0.3537
+    },
+    {
+      "threshold": 0.34,
+      "samples": 1535,
+      "ml_samples": 957,
+      "ml_route_share": 0.6235,
+      "ml_accuracy": 0.6688,
+      "llm_call_rate": 0.3765
+    },
+    {
+      "threshold": 0.35,
+      "samples": 1535,
+      "ml_samples": 927,
+      "ml_route_share": 0.6039,
+      "ml_accuracy": 0.6785,
+      "llm_call_rate": 0.3961
+    },
+    {
+      "threshold": 0.36,
+      "samples": 1535,
+      "ml_samples": 898,
+      "ml_route_share": 0.585,
+      "ml_accuracy": 0.6893,
+      "llm_call_rate": 0.415
+    },
+    {
+      "threshold": 0.37,
+      "samples": 1535,
+      "ml_samples": 869,
+      "ml_route_share": 0.5661,
+      "ml_accuracy": 0.6928,
+      "llm_call_rate": 0.4339
+    },
+    {
+      "threshold": 0.38,
+      "samples": 1535,
+      "ml_samples": 836,
+      "ml_route_share": 0.5446,
+      "ml_accuracy": 0.689,
+      "llm_call_rate": 0.4554
+    },
+    {
+      "threshold": 0.39,
+      "samples": 1535,
+      "ml_samples": 808,
+      "ml_route_share": 0.5264,
+      "ml_accuracy": 0.698,
+      "llm_call_rate": 0.4736
+    },
+    {
+      "threshold": 0.4,
+      "samples": 1535,
+      "ml_samples": 785,
+      "ml_route_share": 0.5114,
+      "ml_accuracy": 0.7057,
+      "llm_call_rate": 0.4886
+    },
+    {
+      "threshold": 0.41,
+      "samples": 1535,
+      "ml_samples": 762,
+      "ml_route_share": 0.4964,
+      "ml_accuracy": 0.7087,
+      "llm_call_rate": 0.5036
+    },
+    {
+      "threshold": 0.42,
+      "samples": 1535,
+      "ml_samples": 743,
+      "ml_route_share": 0.484,
+      "ml_accuracy": 0.712,
+      "llm_call_rate": 0.516
+    },
+    {
+      "threshold": 0.43,
+      "samples": 1535,
+      "ml_samples": 707,
+      "ml_route_share": 0.4606,
+      "ml_accuracy": 0.7214,
+      "llm_call_rate": 0.5394
+    },
+    {
+      "threshold": 0.44,
+      "samples": 1535,
+      "ml_samples": 679,
+      "ml_route_share": 0.4423,
+      "ml_accuracy": 0.7305,
+      "llm_call_rate": 0.5577
+    },
+    {
+      "threshold": 0.45,
+      "samples": 1535,
+      "ml_samples": 651,
+      "ml_route_share": 0.4241,
+      "ml_accuracy": 0.7373,
+      "llm_call_rate": 0.5759
+    },
+    {
+      "threshold": 0.46,
+      "samples": 1535,
+      "ml_samples": 628,
+      "ml_route_share": 0.4091,
+      "ml_accuracy": 0.75,
+      "llm_call_rate": 0.5909
+    },
+    {
+      "threshold": 0.47,
+      "samples": 1535,
+      "ml_samples": 605,
+      "ml_route_share": 0.3941,
+      "ml_accuracy": 0.757,
+      "llm_call_rate": 0.6059
+    },
+    {
+      "threshold": 0.48,
+      "samples": 1535,
+      "ml_samples": 582,
+      "ml_route_share": 0.3792,
+      "ml_accuracy": 0.7595,
+      "llm_call_rate": 0.6208
+    },
+    {
+      "threshold": 0.49,
+      "samples": 1535,
+      "ml_samples": 559,
+      "ml_route_share": 0.3642,
+      "ml_accuracy": 0.7567,
+      "llm_call_rate": 0.6358
+    },
+    {
+      "threshold": 0.5,
+      "samples": 1535,
+      "ml_samples": 534,
+      "ml_route_share": 0.3479,
+      "ml_accuracy": 0.7753,
+      "llm_call_rate": 0.6521
+    },
+    {
+      "threshold": 0.51,
+      "samples": 1535,
+      "ml_samples": 511,
+      "ml_route_share": 0.3329,
+      "ml_accuracy": 0.7867,
+      "llm_call_rate": 0.6671
+    },
+    {
+      "threshold": 0.52,
+      "samples": 1535,
+      "ml_samples": 484,
+      "ml_route_share": 0.3153,
+      "ml_accuracy": 0.7955,
+      "llm_call_rate": 0.6847
+    },
+    {
+      "threshold": 0.53,
+      "samples": 1535,
+      "ml_samples": 445,
+      "ml_route_share": 0.2899,
+      "ml_accuracy": 0.8,
+      "llm_call_rate": 0.7101
+    },
+    {
+      "threshold": 0.54,
+      "samples": 1535,
+      "ml_samples": 434,
+      "ml_route_share": 0.2827,
+      "ml_accuracy": 0.8088,
+      "llm_call_rate": 0.7173
+    },
+    {
+      "threshold": 0.55,
+      "samples": 1535,
+      "ml_samples": 418,
+      "ml_route_share": 0.2723,
+      "ml_accuracy": 0.823,
+      "llm_call_rate": 0.7277
+    },
+    {
+      "threshold": 0.56,
+      "samples": 1535,
+      "ml_samples": 402,
+      "ml_route_share": 0.2619,
+      "ml_accuracy": 0.8358,
+      "llm_call_rate": 0.7381
+    },
+    {
+      "threshold": 0.57,
+      "samples": 1535,
+      "ml_samples": 382,
+      "ml_route_share": 0.2489,
+      "ml_accuracy": 0.8508,
+      "llm_call_rate": 0.7511
+    },
+    {
+      "threshold": 0.58,
+      "samples": 1535,
+      "ml_samples": 360,
+      "ml_route_share": 0.2345,
+      "ml_accuracy": 0.875,
+      "llm_call_rate": 0.7655
+    },
+    {
+      "threshold": 0.59,
+      "samples": 1535,
+      "ml_samples": 342,
+      "ml_route_share": 0.2228,
+      "ml_accuracy": 0.9006,
+      "llm_call_rate": 0.7772
+    },
+    {
+      "threshold": 0.6,
+      "samples": 1535,
+      "ml_samples": 316,
+      "ml_route_share": 0.2059,
+      "ml_accuracy": 0.9051,
+      "llm_call_rate": 0.7941
+    },
+    {
+      "threshold": 0.61,
+      "samples": 1535,
+      "ml_samples": 298,
+      "ml_route_share": 0.1941,
+      "ml_accuracy": 0.9094,
+      "llm_call_rate": 0.8059
+    },
+    {
+      "threshold": 0.62,
+      "samples": 1535,
+      "ml_samples": 282,
+      "ml_route_share": 0.1837,
+      "ml_accuracy": 0.9149,
+      "llm_call_rate": 0.8163
+    },
+    {
+      "threshold": 0.63,
+      "samples": 1535,
+      "ml_samples": 272,
+      "ml_route_share": 0.1772,
+      "ml_accuracy": 0.9265,
+      "llm_call_rate": 0.8228
+    },
+    {
+      "threshold": 0.64,
+      "samples": 1535,
+      "ml_samples": 259,
+      "ml_route_share": 0.1687,
+      "ml_accuracy": 0.9344,
+      "llm_call_rate": 0.8313
+    },
+    {
+      "threshold": 0.65,
+      "samples": 1535,
+      "ml_samples": 246,
+      "ml_route_share": 0.1603,
+      "ml_accuracy": 0.935,
+      "llm_call_rate": 0.8397
+    },
+    {
+      "threshold": 0.66,
+      "samples": 1535,
+      "ml_samples": 233,
+      "ml_route_share": 0.1518,
+      "ml_accuracy": 0.9399,
+      "llm_call_rate": 0.8482
+    },
+    {
+      "threshold": 0.67,
+      "samples": 1535,
+      "ml_samples": 221,
+      "ml_route_share": 0.144,
+      "ml_accuracy": 0.9502,
+      "llm_call_rate": 0.856
+    },
+    {
+      "threshold": 0.68,
+      "samples": 1535,
+      "ml_samples": 213,
+      "ml_route_share": 0.1388,
+      "ml_accuracy": 0.9577,
+      "llm_call_rate": 0.8612
+    },
+    {
+      "threshold": 0.69,
+      "samples": 1535,
+      "ml_samples": 201,
+      "ml_route_share": 0.1309,
+      "ml_accuracy": 0.9602,
+      "llm_call_rate": 0.8691
+    },
+    {
+      "threshold": 0.7,
+      "samples": 1535,
+      "ml_samples": 195,
+      "ml_route_share": 0.127,
+      "ml_accuracy": 0.959,
+      "llm_call_rate": 0.873
+    },
+    {
+      "threshold": 0.71,
+      "samples": 1535,
+      "ml_samples": 186,
+      "ml_route_share": 0.1212,
+      "ml_accuracy": 0.9624,
+      "llm_call_rate": 0.8788
+    },
+    {
+      "threshold": 0.72,
+      "samples": 1535,
+      "ml_samples": 171,
+      "ml_route_share": 0.1114,
+      "ml_accuracy": 0.9708,
+      "llm_call_rate": 0.8886
+    },
+    {
+      "threshold": 0.73,
+      "samples": 1535,
+      "ml_samples": 163,
+      "ml_route_share": 0.1062,
+      "ml_accuracy": 0.9816,
+      "llm_call_rate": 0.8938
+    },
+    {
+      "threshold": 0.74,
+      "samples": 1535,
+      "ml_samples": 151,
+      "ml_route_share": 0.0984,
+      "ml_accuracy": 0.9801,
+      "llm_call_rate": 0.9016
+    },
+    {
+      "threshold": 0.75,
+      "samples": 1535,
+      "ml_samples": 135,
+      "ml_route_share": 0.0879,
+      "ml_accuracy": 0.9778,
+      "llm_call_rate": 0.9121
+    },
+    {
+      "threshold": 0.76,
+      "samples": 1535,
+      "ml_samples": 126,
+      "ml_route_share": 0.0821,
+      "ml_accuracy": 0.9762,
+      "llm_call_rate": 0.9179
+    },
+    {
+      "threshold": 0.77,
+      "samples": 1535,
+      "ml_samples": 117,
+      "ml_route_share": 0.0762,
+      "ml_accuracy": 0.9829,
+      "llm_call_rate": 0.9238
+    },
+    {
+      "threshold": 0.78,
+      "samples": 1535,
+      "ml_samples": 114,
+      "ml_route_share": 0.0743,
+      "ml_accuracy": 0.9825,
+      "llm_call_rate": 0.9257
+    },
+    {
+      "threshold": 0.79,
+      "samples": 1535,
+      "ml_samples": 106,
+      "ml_route_share": 0.0691,
+      "ml_accuracy": 0.9906,
+      "llm_call_rate": 0.9309
+    },
+    {
+      "threshold": 0.8,
+      "samples": 1535,
+      "ml_samples": 102,
+      "ml_route_share": 0.0664,
+      "ml_accuracy": 0.9902,
+      "llm_call_rate": 0.9336
+    },
+    {
+      "threshold": 0.81,
+      "samples": 1535,
+      "ml_samples": 92,
+      "ml_route_share": 0.0599,
+      "ml_accuracy": 0.9891,
+      "llm_call_rate": 0.9401
+    },
+    {
+      "threshold": 0.82,
+      "samples": 1535,
+      "ml_samples": 84,
+      "ml_route_share": 0.0547,
+      "ml_accuracy": 1.0,
+      "llm_call_rate": 0.9453
+    },
+    {
+      "threshold": 0.83,
+      "samples": 1535,
+      "ml_samples": 80,
+      "ml_route_share": 0.0521,
+      "ml_accuracy": 1.0,
+      "llm_call_rate": 0.9479
+    },
+    {
+      "threshold": 0.84,
+      "samples": 1535,
+      "ml_samples": 62,
+      "ml_route_share": 0.0404,
+      "ml_accuracy": 1.0,
+      "llm_call_rate": 0.9596
+    },
+    {
+      "threshold": 0.85,
+      "samples": 1535,
+      "ml_samples": 55,
+      "ml_route_share": 0.0358,
+      "ml_accuracy": 1.0,
+      "llm_call_rate": 0.9642
+    },
+    {
+      "threshold": 0.86,
+      "samples": 1535,
+      "ml_samples": 49,
+      "ml_route_share": 0.0319,
+      "ml_accuracy": 1.0,
+      "llm_call_rate": 0.9681
+    },
+    {
+      "threshold": 0.87,
+      "samples": 1535,
+      "ml_samples": 42,
+      "ml_route_share": 0.0274,
+      "ml_accuracy": 1.0,
+      "llm_call_rate": 0.9726
+    },
+    {
+      "threshold": 0.88,
+      "samples": 1535,
+      "ml_samples": 38,
+      "ml_route_share": 0.0248,
+      "ml_accuracy": 1.0,
+      "llm_call_rate": 0.9752
+    },
+    {
+      "threshold": 0.89,
+      "samples": 1535,
+      "ml_samples": 29,
+      "ml_route_share": 0.0189,
+      "ml_accuracy": 1.0,
+      "llm_call_rate": 0.9811
+    },
+    {
+      "threshold": 0.9,
+      "samples": 1535,
+      "ml_samples": 21,
+      "ml_route_share": 0.0137,
+      "ml_accuracy": 1.0,
+      "llm_call_rate": 0.9863
+    },
+    {
+      "threshold": 0.91,
+      "samples": 1535,
+      "ml_samples": 19,
+      "ml_route_share": 0.0124,
+      "ml_accuracy": 1.0,
+      "llm_call_rate": 0.9876
+    },
+    {
+      "threshold": 0.92,
+      "samples": 1535,
+      "ml_samples": 15,
+      "ml_route_share": 0.0098,
+      "ml_accuracy": 1.0,
+      "llm_call_rate": 0.9902
+    },
+    {
+      "threshold": 0.93,
+      "samples": 1535,
+      "ml_samples": 14,
+      "ml_route_share": 0.0091,
+      "ml_accuracy": 1.0,
+      "llm_call_rate": 0.9909
+    },
+    {
+      "threshold": 0.94,
+      "samples": 1535,
+      "ml_samples": 10,
+      "ml_route_share": 0.0065,
+      "ml_accuracy": 1.0,
+      "llm_call_rate": 0.9935
+    },
+    {
+      "threshold": 0.95,
+      "samples": 1535,
+      "ml_samples": 6,
+      "ml_route_share": 0.0039,
+      "ml_accuracy": 1.0,
+      "llm_call_rate": 0.9961
+    }
+  ]
+}

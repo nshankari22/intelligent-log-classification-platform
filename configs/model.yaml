@@ -1,0 +1,58 @@
+# Embedding model, classifier backend, artifact selection and training settings.
+
+embedder:
+  name: sentence-transformers/all-MiniLM-L6-v2   # 384-dim Sentence-BERT model
+  device: cpu                                    # cpu | cuda | mps | auto
+  batch_size: 64
+  normalize_embeddings: true                     # unit vectors; stabilises linear models
+
+preprocessing:
+  # Applied identically at training and inference time; stored in the model's
+  # metadata.json, so a model is always served with the preprocessing it was trained with.
+  # Off: 5-fold group CV on the training families scored masking slightly lower
+  # (macro-F1 0.555 vs 0.564), so it stays available but disabled.
+  mask_variables: false       # IPs, UUIDs, long hex ids and long numbers -> placeholder tokens
+  max_chars: 1000             # message length fed to the embedder
+
+classifier:
+  type: logistic_regression                      # logistic_regression | xgboost
+  logistic_regression:
+    C: 0.5                        # selected by 5-fold GroupKFold CV over train families
+    max_iter: 2000
+    class_weight: balanced
+  xgboost:                                       # requires: pip install xgboost
+    n_estimators: 300
+    max_depth: 6
+    learning_rate: 0.1
+    subsample: 0.9
+    colsample_bytree: 0.9
+
+artifacts:
+  # Loaded from <LOGCLF_MODELS_DIR>/<active_version>/ (classifier.joblib + metadata.json).
+  active_version: v1
+
+training:
+  seed: 42
+  samples_per_label: 600          # synthetic samples per target label
+  other_samples: 600              # noisy / out-of-scope samples labelled "Other"
+  unknown_source_ratio: 0.10      # share of samples with a source not in sources.yaml
+  test_template_fraction: 0.25    # share of template FAMILIES held out entirely for the test split
+  raw_dataset_path: data/raw/synthetic_logs.csv
+  train_path: data/processed/train.csv
+  test_path: data/processed/test.csv
+  stats_path: data/processed/dataset_stats.json
+  weak_label_f1: 0.85             # labels below this test F1 are flagged in metrics.json
+
+threshold_selection:
+  # Picks the model's recommended confidence threshold (used by
+  # decision.confidence_threshold: auto). Out-of-fold predictions on the TRAINING
+  # split (GroupKFold by template family = unseen event types) are swept over the
+  # grid, and the lowest threshold whose ML-route accuracy reaches the target wins:
+  # the fewest LLM calls that still meet the quality bar. The test split is only
+  # used to report how well the choice generalises.
+  target_ml_accuracy: 0.90
+  folds: 5
+  grid_min: 0.20
+  grid_max: 0.95
+  grid_step: 0.01
+  min_ml_samples: 50              # ignore thresholds leaving fewer ML-routed samples

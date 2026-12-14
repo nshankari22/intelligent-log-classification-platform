@@ -1,0 +1,110 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intelligent-log-classification-platform"
+description = "Hybrid Intelligent Log Classification Platform: regex rules, Sentence-BERT + ML classifier, and an LLM fallback for ambiguous logs."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+keywords = ["log-classification", "nlp", "sentence-transformers", "llm", "fastapi", "mlops"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Framework :: FastAPI",
+    "Topic :: System :: Logging",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dynamic = ["version", "dependencies", "optional-dependencies"]
+
+[project.scripts]
+logclf-serve = "logclf.api.main:run"
+
+[tool.setuptools.dynamic]
+version = { attr = "logclf.__version__" }
+dependencies = { file = ["requirements.txt"] }
+optional-dependencies.dev = { file = ["requirements-dev.txt"] }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# --------------------------------------------------------------------------- #
+# Testing
+# --------------------------------------------------------------------------- #
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+# "src" for the runtime package, "." for the offline training/ and evaluation/ packages.
+pythonpath = ["src", "."]
+addopts = "-ra --strict-markers --strict-config -m 'not slow'"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+junit_family = "xunit2"
+junit_suite_name = "logclf"
+markers = [
+    "slow: uses real ML models or network downloads (deselected by default; run with -m slow)",
+    "integration: exercises several components together",
+]
+filterwarnings = [
+    "error::DeprecationWarning:logclf.*",
+]
+
+[tool.coverage.run]
+# Everything we ship or run: the service package and the offline training/evaluation code.
+source = ["src/logclf", "training", "evaluation", "tools"]
+branch = true
+relative_files = true  # repo-relative paths in coverage.xml (CI annotations, artifacts)
+omit = ["tools/dev.py", "tools/venv_exec.py"]  # thin subprocess wrappers (verify, git hooks)
+
+[tool.coverage.report]
+# Quality gate. Baseline of the fast suite (-m "not slow") when CI was introduced:
+# 93.46% (lines + branches). Raise it when coverage improves; never lower it.
+fail_under = 93.4
+precision = 2
+show_missing = true
+skip_covered = true
+exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError", "\\.\\.\\."]
+
+# --------------------------------------------------------------------------- #
+# Linting / formatting
+# --------------------------------------------------------------------------- #
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "."]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # isort
+    "UP",       # pyupgrade
+    "B",        # bugbear
+    "SIM",      # simplify
+    "C4",       # comprehensions
+    "RUF",      # ruff-specific
+    "S",        # bandit (security)
+    "PT",       # pytest style
+]
+ignore = ["S101"]  # assert is fine (tests, invariants)
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "PT011"]
+"training/**" = ["S311"]  # non-crypto random is intended for synthetic data
+
+# --------------------------------------------------------------------------- #
+# Type checking
+# --------------------------------------------------------------------------- #
+[tool.mypy]
+python_version = "3.10"
+mypy_path = "src"
+packages = ["logclf", "training", "evaluation", "tools"]
+strict = true
+warn_unreachable = true
+pretty = true
+
+[[tool.mypy.overrides]]
+module = ["sentence_transformers.*", "sklearn.*", "joblib.*", "xgboost.*", "pandas.*", "matplotlib.*"]
+ignore_missing_imports = true

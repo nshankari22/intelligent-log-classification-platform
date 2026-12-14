@@ -1,0 +1,102 @@
+# LLM fallback layer. Every provider speaks the OpenAI chat-completions API,
+# so one client implementation serves Groq, OpenAI, Ollama and any compatible server.
+#
+# Per provider:
+#   base_url          default endpoint
+#   base_url_env      optional env var that overrides base_url (e.g. for Docker)
+#   model / model_env model name, optionally overridable from an env var
+#   api_key_env       env var holding the key (never put keys in this file)
+#   requires_api_key  if true and the key is missing, the LLM stage is disabled
+#                     and the safe fallback is used instead of failing
+
+enabled: true
+active_provider: groq             # groq | openai | ollama | vllm | custom (LOGCLF_LLM_PROVIDER)
+
+providers:
+  groq:
+    base_url: https://api.groq.com/openai/v1
+    model: llama-3.3-70b-versatile
+    api_key_env: GROQ_API_KEY
+    requires_api_key: true
+
+  openai:
+    base_url: https://api.openai.com/v1
+    model: gpt-4o-mini
+    api_key_env: OPENAI_API_KEY
+    requires_api_key: true
+
+  ollama:
+    base_url: http://localhost:11434/v1
+    base_url_env: OLLAMA_BASE_URL
+    model: llama3.1:8b
+    requires_api_key: false
+
+  vllm:
+    # vLLM's own default port is 8000, which this API uses; run vLLM on 8001.
+    base_url: http://localhost:8001/v1
+    base_url_env: VLLM_BASE_URL
+    model: meta-llama/Llama-3.1-8B-Instruct
+    model_env: VLLM_MODEL
+    api_key_env: VLLM_API_KEY       # only if vLLM was started with --api-key
+    requires_api_key: false
+
+  custom:
+    base_url: http://localhost:8002/v1
+    base_url_env: CUSTOM_LLM_BASE_URL
+    model: local-model
+    model_env: CUSTOM_LLM_MODEL
+    api_key_env: CUSTOM_LLM_API_KEY
+    requires_api_key: false
+
+request:
+  temperature: 0.0
+  max_tokens: 150
+  timeout_seconds: 20
+  # Ask for response_format={"type": "json_object"}. Disable for servers that
+  # do not support it; the parser still extracts and validates the JSON.
+  json_mode: true
+
+retry:
+  # Only transient failures are retried (timeouts, connection errors, 429, 5xx).
+  max_attempts: 3
+  initial_backoff_seconds: 0.5
+  max_backoff_seconds: 8.0
+  jitter_seconds: 0.5
+
+concurrency:
+  max_parallel_requests: 4        # cap on simultaneous LLM calls per process
+
+budget:
+  # Maximum *new* LLM calls one API request may trigger (cache hits are free).
+  # Escalations beyond the budget use the fallback policy (reason llm_budget_exceeded);
+  # "Other"/low-confidence logs, then the lowest ML confidence, get the LLM first.
+  # null = unlimited.
+  max_calls_per_request: 100      # POST /classify and /classify/batch
+  max_calls_per_upload: 1000      # POST /classify/csv
+
+# Wall-clock limit for the LLM stage of one request, counted from the start of the
+# request's batch. Escalations still unanswered when it expires use the fallback
+# policy (reason llm_deadline_exceeded). null = no limit.
+request_deadline_seconds: 30
+upload_deadline_seconds: 300
+
+circuit_breaker:
+  # After failure_threshold consecutive transient failures (timeouts, connection
+  # errors, 429/5xx after retries) the circuit opens: escalations fall back at once
+  # (reason llm_circuit_open) instead of each waiting through retries. After
+  # cooldown_seconds one trial call is allowed; success closes the circuit.
+  enabled: true
+  failure_threshold: 5
+  cooldown_seconds: 30
+
+cache:
+  # Cross-request cache of LLM decisions. The key covers message, source, provider,
+  # model and prompt version, so changing any of them invalidates old entries.
+  enabled: true
+  max_entries: 20000
+  ttl_seconds: 86400
+
+prompt:
+  system_prompt_file: prompts/system.txt          # relative to the config dir
+  user_prompt_file: prompts/classify_log.txt
+  max_message_chars: 2000                         # log text is truncated before sending

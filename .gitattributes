@@ -1,0 +1,6 @@
+# Normalise line endings: developers on Windows, CI and containers on Linux.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.png binary
+*.joblib binary

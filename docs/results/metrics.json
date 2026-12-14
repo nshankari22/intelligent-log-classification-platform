@@ -1,0 +1,354 @@
+{
+  "samples": 1620,
+  "accuracy": 0.6086,
+  "macro_precision": 0.6376,
+  "macro_recall": 0.6033,
+  "macro_f1": 0.6057,
+  "weighted_f1": 0.6084,
+  "per_label": {
+    "Authentication Event": {
+      "precision": 0.9586,
+      "recall": 0.9267,
+      "f1": 0.9424,
+      "support": 150
+    },
+    "Security Incident": {
+      "precision": 0.7208,
+      "recall": 0.74,
+      "f1": 0.7303,
+      "support": 150
+    },
+    "System Notification": {
+      "precision": 0.35,
+      "recall": 0.42,
+      "f1": 0.3818,
+      "support": 150
+    },
+    "Critical Error": {
+      "precision": 0.7545,
+      "recall": 0.5533,
+      "f1": 0.6385,
+      "support": 150
+    },
+    "Warning": {
+      "precision": 0.4222,
+      "recall": 0.38,
+      "f1": 0.4,
+      "support": 150
+    },
+    "Resource Usage": {
+      "precision": 0.63,
+      "recall": 0.84,
+      "f1": 0.72,
+      "support": 150
+    },
+    "API Activity": {
+      "precision": 0.7391,
+      "recall": 0.7933,
+      "f1": 0.7653,
+      "support": 150
+    },
+    "Database Event": {
+      "precision": 0.6739,
+      "recall": 0.62,
+      "f1": 0.6458,
+      "support": 150
+    },
+    "Deployment Event": {
+      "precision": 0.6503,
+      "recall": 0.7067,
+      "f1": 0.6773,
+      "support": 150
+    },
+    "Configuration Change": {
+      "precision": 0.2698,
+      "recall": 0.34,
+      "f1": 0.3009,
+      "support": 150
+    },
+    "Other": {
+      "precision": 0.8444,
+      "recall": 0.3167,
+      "f1": 0.4606,
+      "support": 120
+    }
+  },
+  "labels": [
+    "Authentication Event",
+    "Security Incident",
+    "System Notification",
+    "Critical Error",
+    "Warning",
+    "Resource Usage",
+    "API Activity",
+    "Database Event",
+    "Deployment Event",
+    "Configuration Change",
+    "Other"
+  ],
+  "confusion_matrix": [
+    [
+      139,
+      5,
+      0,
+      0,
+      1,
+      3,
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      111,
+      19,
+      0,
+      0,
+      0,
+      8,
+      0,
+      1,
+      8,
+      3
+    ],
+    [
+      0,
+      0,
+      63,
+      0,
+      12,
+      34,
+      4,
+      9,
+      10,
+      18,
+      0
+    ],
+    [
+      0,
+      26,
+      8,
+      83,
+      9,
+      0,
+      5,
+      0,
+      16,
+      3,
+      0
+    ],
+    [
+      0,
+      0,
+      26,
+      14,
+      57,
+      4,
+      4,
+      3,
+      0,
+      42,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      126,
+      16,
+      0,
+      3,
+      5,
+      0
+    ],
+    [
+      4,
+      3,
+      7,
+      4,
+      4,
+      0,
+      119,
+      0,
+      3,
+      6,
+      0
+    ],
+    [
+      0,
+      0,
+      7,
+      0,
+      1,
+      13,
+      2,
+      93,
+      5,
+      29,
+      0
+    ],
+    [
+      0,
+      3,
+      4,
+      8,
+      6,
+      0,
+      2,
+      0,
+      106,
+      17,
+      4
+    ],
+    [
+      2,
+      6,
+      25,
+      1,
+      45,
+      4,
+      0,
+      0,
+      16,
+      51,
+      0
+    ],
+    [
+      0,
+      0,
+      21,
+      0,
+      0,
+      16,
+      1,
+      31,
+      3,
+      10,
+      38
+    ]
+  ],
+  "top_confusions": [
+    {
+      "true": "Configuration Change",
+      "predicted": "Warning",
+      "count": 45,
+      "share_of_true": 0.3
+    },
+    {
+      "true": "Warning",
+      "predicted": "Configuration Change",
+      "count": 42,
+      "share_of_true": 0.28
+    },
+    {
+      "true": "System Notification",
+      "predicted": "Resource Usage",
+      "count": 34,
+      "share_of_true": 0.2267
+    },
+    {
+      "true": "Other",
+      "predicted": "Database Event",
+      "count": 31,
+      "share_of_true": 0.2583
+    },
+    {
+      "true": "Database Event",
+      "predicted": "Configuration Change",
+      "count": 29,
+      "share_of_true": 0.1933
+    },
+    {
+      "true": "Critical Error",
+      "predicted": "Security Incident",
+      "count": 26,
+      "share_of_true": 0.1733
+    },
+    {
+      "true": "Warning",
+      "predicted": "System Notification",
+      "count": 26,
+      "share_of_true": 0.1733
+    },
+    {
+      "true": "Configuration Change",
+      "predicted": "System Notification",
+      "count": 25,
+      "share_of_true": 0.1667
+    },
+    {
+      "true": "Other",
+      "predicted": "System Notification",
+      "count": 21,
+      "share_of_true": 0.175
+    },
+    {
+      "true": "Security Incident",
+      "predicted": "System Notification",
+      "count": 19,
+      "share_of_true": 0.1267
+    }
+  ],
+  "weak_labels": [
+    {
+      "label": "Configuration Change",
+      "f1": 0.3009
+    },
+    {
+      "label": "System Notification",
+      "f1": 0.3818
+    },
+    {
+      "label": "Warning",
+      "f1": 0.4
+    },
+    {
+      "label": "Other",
+      "f1": 0.4606
+    },
+    {
+      "label": "Critical Error",
+      "f1": 0.6385
+    },
+    {
+      "label": "Database Event",
+      "f1": 0.6458
+    },
+    {
+      "label": "Deployment Event",
+      "f1": 0.6773
+    },
+    {
+      "label": "Resource Usage",
+      "f1": 0.72
+    },
+    {
+      "label": "Security Incident",
+      "f1": 0.7303
+    },
+    {
+      "label": "API Activity",
+      "f1": 0.7653
+    }
+  ],
+  "weak_label_f1_threshold": 0.85,
+  "confidence": {
+    "mean_confidence_correct": 0.5299,
+    "mean_confidence_wrong": 0.3968,
+    "threshold": 0.65,
+    "coverage": 0.1883,
+    "escalation_rate": 0.8117,
+    "accuracy_above_threshold": 0.9344,
+    "accuracy_below_threshold": 0.5331,
+    "errors_caught_by_threshold": 0.9685
+  },
+  "train_accuracy": 0.9787,
+  "timing_seconds": {
+    "embedding": 46.72,
+    "fit": 0.3
+  }
+}

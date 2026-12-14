@@ -1,0 +1,18 @@
+# Log sources the platform knows. A log from any other source is "unknown",
+# which is one of the triggers for LLM escalation (decision.escalate_on.unknown_source).
+
+case_sensitive: false
+
+known_sources:
+  - auth-service
+  - api-gateway
+  - payment-service
+  - order-service
+  - inventory-db
+  - user-db
+  - k8s-controller
+  - ci-runner
+  - config-service
+  - monitoring-agent
+  - notification-worker
+  - edge-firewall

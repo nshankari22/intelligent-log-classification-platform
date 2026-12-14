@@ -1,0 +1,155 @@
+# Regex stage: high-precision rules for log formats that are fully predictable.
+# Rules are evaluated top to bottom; the first match wins (confidence 1.0).
+#
+# Fields:
+#   id               unique, stable identifier (returned in results as rule_id)
+#   label            one of the 10 target labels ("Other"/"Unclassified" are not allowed)
+#   pattern          Python regular expression (searched, not fully matched)
+#   ignore_case      default true
+#   sources          optional list; rule only applies to logs from these sources
+#   enabled          default true
+#   examples         messages the rule MUST match      (verified by the test suite)
+#   counter_examples messages the rule must NOT match  (verified by the test suite)
+#
+# Keep rules narrow. Anything that needs judgement belongs to the ML/LLM stages,
+# which is why Critical Error and Warning only have very specific rules.
+#
+# Patterns use YAML single quotes so backslashes need no escaping.
+
+rules:
+  # --- Authentication Event --------------------------------------------------
+  - id: auth-login-success
+    label: Authentication Event
+    pattern: '\b(?:user|account) \S+ (?:logged|signed) in successfully\b'
+    examples:
+      - "User alice.w logged in successfully from 10.2.3.4"
+      - "Account svc-backup signed in successfully via SSO"
+    counter_examples:
+      - "User alice.w failed to log in"
+
+  - id: auth-logout
+    label: Authentication Event
+    pattern: '\b(?:user|account) \S+ (?:logged|signed) out\b'
+    examples:
+      - "User 48213 logged out after 32 minutes"
+    counter_examples:
+      - "User 48213 was locked out"
+
+  - id: auth-token-issued
+    label: Authentication Event
+    pattern: '\baccess token (?:issued|refreshed) for (?:user|client) \S+'
+    examples:
+      - "Access token refreshed for client mobile-app (expires in 3600s)"
+
+  # --- Security Incident -----------------------------------------------------
+  - id: sec-brute-force
+    label: Security Incident
+    pattern: '\b(?:brute[- ]force|credential[- ]stuffing)(?: attack)? detected\b'
+    examples:
+      - "Brute-force attack detected against user admin from 203.0.113.9"
+      - "Credential stuffing detected on /login endpoint"
+    counter_examples:
+      - "Brute-force protection settings updated"
+
+  - id: sec-ip-blocked
+    label: Security Incident
+    pattern: '\bIP (?:\d{1,3}\.){3}\d{1,3} (?:blocked|blacklisted|banned)\b'
+    examples:
+      - "IP 198.51.100.23 blocked after 25 failed attempts"
+    counter_examples:
+      - "IP 198.51.100.23 allowed by rule 12"
+
+  # --- System Notification ---------------------------------------------------
+  - id: sys-backup-completed
+    label: System Notification
+    pattern: '^Scheduled backup \S+ completed\b'
+    examples:
+      - "Scheduled backup nightly-0412 completed in 312s"
+    counter_examples:
+      - "Scheduled backup nightly-0412 failed: disk full"
+
+  - id: sys-service-started
+    label: System Notification
+    pattern: '^Service [\w.-]+ started(?: successfully)? on port \d{1,5}\b'
+    examples:
+      - "Service notification-worker started on port 8085"
+
+  - id: sys-cron-finished
+    label: System Notification
+    pattern: '^Cron job [\w.-]+ finished\b'
+    examples:
+      - "Cron job cleanup-temp finished with exit code 0"
+
+  # --- Resource Usage --------------------------------------------------------
+  - id: res-usage-metric
+    label: Resource Usage
+    pattern: '\b(?:CPU|memory|disk|swap) usage (?:at|reached|is) \d{1,3}(?:\.\d+)?%'
+    examples:
+      - "Memory usage at 87.5% on node worker-3"
+      - "Disk usage reached 91% on volume /var/lib/data"
+
+  # --- API Activity ----------------------------------------------------------
+  - id: api-access-line
+    label: API Activity
+    pattern: '^(?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS) /\S* .*\bstatus=[1-5]\d{2}\b'
+    ignore_case: false
+    examples:
+      - "GET /api/v2/orders/9912 status=200 duration=43ms client=10.0.0.7"
+      - "POST /checkout status=502 duration=1203ms"
+    counter_examples:
+      - "get /orders status=200"
+
+  # --- Database Event --------------------------------------------------------
+  - id: db-migration-applied
+    label: Database Event
+    pattern: '^Migration \S+ applied to database \S+'
+    examples:
+      - "Migration 0042_add_invoice_index applied to database billing"
+
+  - id: db-pool-change
+    label: Database Event
+    pattern: '^Connection pool for database \S+ (?:initialized|resized)\b'
+    examples:
+      - "Connection pool for database user-db resized to 40 connections"
+
+  # --- Deployment Event ------------------------------------------------------
+  - id: deploy-rollout
+    label: Deployment Event
+    pattern: '\bdeployment \S+ (?:rolled out|completed) to (?:production|staging|development)\b'
+    examples:
+      - "Deployment order-service-7f9c rolled out to production (3/3 replicas ready)"
+    counter_examples:
+      - "Deployment order-service-7f9c failed to roll out"
+
+  - id: deploy-release
+    label: Deployment Event
+    pattern: '^Release v\d+\.\d+\.\d+\S* deployed\b'
+    examples:
+      - "Release v2.14.0 deployed by ci-runner"
+
+  # --- Configuration Change --------------------------------------------------
+  - id: cfg-feature-flag
+    label: Configuration Change
+    pattern: '^Feature flag \S+ (?:enabled|disabled)\b'
+    examples:
+      - "Feature flag new-checkout-flow enabled for 25% of users"
+
+  - id: cfg-key-changed
+    label: Configuration Change
+    pattern: '^Config(?:uration)? key [\w.-]+ changed from \S+ to \S+'
+    examples:
+      - "Config key http.timeout_ms changed from 3000 to 5000 by ops-admin"
+
+  # --- Critical Error (only unmistakable signatures) -------------------------
+  - id: crit-kernel-panic
+    label: Critical Error
+    pattern: '\bkernel panic\b'
+    examples:
+      - "Kernel panic - not syncing: Fatal exception on host db-node-2"
+
+  # --- Warning (only unmistakable signatures) --------------------------------
+  - id: warn-deprecated-removal
+    label: Warning
+    pattern: '\bis deprecated and will be removed in\b'
+    examples:
+      - "Endpoint /v1/users is deprecated and will be removed in v3.0"

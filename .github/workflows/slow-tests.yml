@@ -1,0 +1,111 @@
+# Optional slow pipeline: the real all-MiniLM-L6-v2 model, end to end.
+# Runs on demand, weekly, and on pull requests labelled "run-slow-tests".
+#
+# models/ and data/ are not committed, so this job also proves reproducibility:
+# it regenerates the dataset from the fixed seed, retrains model v1 (with its
+# threshold recommendation), evaluates it, runs the slow tests, and checks the
+# headline metrics against the committed docs/results/metrics.json.
+name: Slow tests (real model)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * 1"   # Mondays 04:17 UTC: catches upstream model/library drift
+  pull_request:
+    types: [labeled, opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: slow-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUTF8: "1"
+  FORCE_COLOR: "1"
+  UV_SYSTEM_PYTHON: "1"
+  METRIC_TOLERANCE: "0.02"   # CPU/library numerics differ slightly across platforms
+
+jobs:
+  real-model:
+    name: Train, evaluate and test with all-MiniLM-L6-v2
+    if: >-
+      github.event_name != 'pull_request' ||
+      contains(github.event.pull_request.labels.*.name, 'run-slow-tests')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Cache uv downloads
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/uv
+          key: uv-${{ runner.os }}-py3.11-${{ hashFiles('requirements*.txt', 'pyproject.toml') }}
+          restore-keys: uv-${{ runner.os }}-py3.11-
+
+      - name: Cache Hugging Face models
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/huggingface
+          key: hf-all-MiniLM-L6-v2-${{ hashFiles('configs/model.yaml') }}
+          restore-keys: hf-all-MiniLM-L6-v2-
+
+      - name: Install (CPU-only torch)
+        run: |
+          python -m pip install --quiet uv
+          python -m tools.dev install
+
+      - name: Train model v1 (dataset regenerated from the fixed seed)
+        run: python -m training.train --regenerate --export-docs reports/docs
+
+      - name: Evaluate the hybrid pipeline (LLM disabled)
+        run: python -m evaluation.evaluate --export reports/results
+
+      - name: Slow tests
+        run: python -m tools.dev test-slow
+
+      - name: Metrics reproduce the committed results
+        run: |
+          python - <<'PY'
+          import json, os
+          tol = float(os.environ["METRIC_TOLERANCE"])
+          committed = json.load(open("docs/results/metrics.json"))
+          fresh = json.load(open("models/v1/metrics.json"))
+          bad = []
+          for key in ("accuracy", "macro_f1", "weighted_f1"):
+              delta = abs(fresh[key] - committed[key])
+              print(f"{key:12} committed={committed[key]:.4f} fresh={fresh[key]:.4f} delta={delta:.4f}")
+              if delta > tol:
+                  bad.append(key)
+          if bad:
+              raise SystemExit(f"metrics drifted beyond {tol}: {bad}")
+          PY
+
+      - name: Summary
+        if: ${{ !cancelled() }}
+        run: |
+          python -m tools.ci_summary --title "Slow tests (real model)" \
+            --junit reports/junit-slow.xml --output reports/summary-slow.md
+          cat reports/summary-slow.md >> "$GITHUB_STEP_SUMMARY"
+          if [ -f models/v1/metadata.json ]; then
+            python -c "import json; d=json.load(open('models/v1/metadata.json'))['decision']; print('\n**Recommended threshold:**', d and d['recommended_threshold'])" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload reports and model evaluation
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: slow-test-reports
+          path: |
+            reports/
+            models/v1/metadata.json
+            models/v1/metrics.json
+            models/v1/evaluation/
+          if-no-files-found: warn
+          retention-days: 30

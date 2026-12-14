@@ -1,0 +1,69 @@
+# Application behaviour: API limits, decision policy, fallback, logging.
+# Environment variables (LOGCLF_*) can override selected values; see .env.example.
+
+app:
+  name: Hybrid Intelligent Log Classification Platform
+  api_prefix: /api/v1
+
+api:
+  max_message_chars: 4000        # longer messages are rejected with 422
+  max_source_chars: 128
+  max_batch_size: 500            # items per POST /classify/batch
+  max_csv_rows: 10000            # rows per CSV upload
+  max_upload_mb: 10              # CSV upload size limit
+  csv_source_column: source
+  csv_message_column: log_message
+
+inference:
+  # The embedding model is CPU-bound. All inference runs on a dedicated pool with
+  # a fixed number of workers, so concurrent requests cannot oversubscribe the CPU.
+  embedding_workers: 1           # threads running embedding jobs
+  torch_threads: 0               # intra-op threads per job; 0 = physical cores // workers
+  ml_chunk_size: 256             # a request's logs are submitted in chunks (fairness)
+  warmup: true                   # one dummy prediction at startup
+
+  batching:
+    # Concurrent requests are merged into one embedding call. A request waits at
+    # most window_ms for others to join, and only when the queue is short.
+    enabled: true
+    window_ms: 5
+    max_batch_size: 64           # logs per merged batch
+
+  admission:
+    # Requests whose work would wait longer than this before starting are
+    # rejected with 503 + Retry-After instead of queueing (latency budget).
+    # The wait is predicted from a cost model learned from measured batches.
+    max_queue_wait_seconds: 2.0
+    initial_batch_overhead_ms: 40  # priors until enough batches are measured
+    initial_per_log_ms: 10
+
+decision:
+  # Below this ML confidence the log is escalated to the LLM.
+  #   auto   use the threshold recommended for the loaded model (metadata.json),
+  #          chosen by evaluation/threshold_sweep.py on out-of-fold training data
+  #   0.xx   a fixed number; always overrides the model's recommendation
+  # LOGCLF_CONFIDENCE_THRESHOLD=<number> overrides this file.
+  confidence_threshold: auto
+  # Used in auto mode when the model has no recommendation (older bundles).
+  auto_fallback_threshold: 0.65
+  # Optional stricter/looser thresholds for individual labels, e.g.
+  #   "Critical Error": 0.80
+  per_label_thresholds: {}
+  # Each escalation trigger can be switched off independently.
+  escalate_on:
+    low_confidence: true
+    unknown_source: true
+    other_label: true
+
+fallback:
+  # Used when a log needed escalation but the LLM is disabled, unavailable,
+  # or returned an invalid answer:
+  #   - ML predicted "Other"                    -> Unclassified
+  #   - ML confidence below min_confidence      -> Unclassified
+  #   - otherwise                               -> keep the ML label (route=fallback)
+  min_confidence: 0.40
+
+logging:
+  # Log message text is user data: off by default, truncated when enabled.
+  include_log_text: false
+  max_log_text_chars: 200
