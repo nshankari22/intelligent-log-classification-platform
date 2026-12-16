@@ -106,16 +106,57 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+  # Builds the API image and checks that it starts. No model bundle is mounted
+  # (models/ is not committed), so the expected state is: process alive,
+  # /health = 503 "unavailable" with model.loaded=false, classification = 503.
+  docker:
+    name: Docker image
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Validate docker-compose.yml
+        run: |
+          docker compose config --quiet
+          docker compose --profile ollama config --quiet
+
+      - name: Build image
+        run: docker build --tag logclf:ci .
+
+      - name: Smoke test
+        run: |
+          docker run --detach --name logclf --publish 8000:8000 logclf:ci
+          for i in $(seq 1 60); do
+            curl --silent --fail http://localhost:8000/health/live && break
+            sleep 2
+          done
+          curl --silent --fail http://localhost:8000/health/live
+          code=$(curl --silent --output health.json --write-out '%{http_code}' http://localhost:8000/health)
+          cat health.json; echo
+          test "$code" = "503"
+          python3 -c "import json; h = json.load(open('health.json')); assert h['status'] == 'unavailable' and h['model']['loaded'] is False, h"
+          code=$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            -H 'Content-Type: application/json' -d '{"message": "User alice logged in"}' \
+            http://localhost:8000/api/v1/classify)
+          test "$code" = "503"
+          docker exec logclf id -u | grep -qx 10001   # runs as the non-root user
+
+      - name: Container logs
+        if: ${{ !cancelled() }}
+        run: docker logs logclf || true
+
   # Single required status check for branch protection.
   ci-ok:
     name: CI passed
     if: always()
-    needs: [lint, test]
+    needs: [lint, test, docker]
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
       - name: All jobs succeeded
         run: |
-          echo "lint: ${{ needs.lint.result }}  test: ${{ needs.test.result }}"
+          echo "lint: ${{ needs.lint.result }}  test: ${{ needs.test.result }}  docker: ${{ needs.docker.result }}"
           test "${{ needs.lint.result }}" = "success"
           test "${{ needs.test.result }}" = "success"
+          test "${{ needs.docker.result }}" = "success"

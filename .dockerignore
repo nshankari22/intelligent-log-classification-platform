@@ -1,0 +1,12 @@
+# Only what the image needs is sent to the build: src/, configs/, packaging files.
+*
+!src/
+!configs/
+!pyproject.toml
+!requirements.txt
+!requirements-dev.txt
+!README.md
+!LICENSE
+
+**/__pycache__
+**/*.py[cod]

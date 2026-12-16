@@ -1,0 +1,63 @@
+# Local deployment.
+#
+#   python -m training.train                 # once: writes models/v1/
+#   docker compose up --build                # API on http://localhost:8000
+#
+# With a local LLM (Ollama in a container, model pulled on first start):
+#
+#   LOGCLF_LLM_PROVIDER=ollama docker compose --profile ollama up --build
+#
+# Settings and provider keys come from .env (optional; see .env.example).
+
+services:
+  api:
+    build: .
+    image: logclf:latest
+    ports:
+      - "${LOGCLF_PUBLISH_PORT:-8000}:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Container paths and bind address always win over values in .env.
+      LOGCLF_HOST: 0.0.0.0
+      LOGCLF_PORT: "8000"
+      LOGCLF_CONFIG_DIR: /app/configs
+      LOGCLF_MODELS_DIR: /app/models
+      # Blank = keep configs/llm.yaml (groq). Set to "ollama" with the ollama profile.
+      LOGCLF_LLM_PROVIDER: ${LOGCLF_LLM_PROVIDER:-}
+      # Reaches the ollama service below; for Ollama on the host use
+      # http://host.docker.internal:11434/v1
+      OLLAMA_BASE_URL: ${OLLAMA_COMPOSE_URL:-http://ollama:11434/v1}
+    volumes:
+      - ./models:/app/models:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: [ollama]
+    volumes:
+      - ollama-data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # One-shot: pulls the model named in configs/llm.yaml (providers.ollama.model).
+  ollama-pull:
+    image: ollama/ollama:latest
+    profiles: [ollama]
+    environment:
+      OLLAMA_HOST: ollama:11434
+    entrypoint: ["ollama", "pull", "${OLLAMA_MODEL:-llama3.1:8b}"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: "no"
+
+volumes:
+  ollama-data:
